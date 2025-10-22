@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add New Person</title>
+</head>
+<body>
+
+<h2>Add New Person</h2>
+
+<form th:action="@{/person}" th:object="${person}" method="post">
+
+    <!-- First Name -->
+    <label>First Name: <input type="text" th:field="*{firstName}"></label>
+    <br>
+
+    <!-- Surname -->
+    <label>Surname: <input type="text" th:field="*{surname}"></label>
+    <br>
+
+    <!-- Age -->
+    <label>Age: <input type="number" th:field="*{age}"></label>
+    <br>
+
+    <!-- Address -->
+    <label>Address: <input type="text" th:field="*{address}"></label>
+    <br>
+
+    <!-- Phone Number -->
+    <label>Phone Number: <input type="text" th:field="*{phoneNumber}"></label>
+    <br>
+
+    <!-- Email -->
+    <label>Email: <input type="text" th:field="*{email}"></label>
+    <br>
+
+    <!-- Social Security Number -->
+    <label>Social Security Number: <input type="text" th:field="*{socialSecurityNumber}"></label>
+    <br>
+
+    <button type="submit">Submit</button>
+
+</form>
+
+<br>
+<!-- Back to List Button -->
+<a th:href="@{/person}">Back to List</a>
+
+</body>
+</html>
+

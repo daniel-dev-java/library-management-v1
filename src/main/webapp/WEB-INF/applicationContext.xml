@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:mvc="http://www.springframework.org/schema/mvc"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans
+        http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/context
+        http://www.springframework.org/schema/context/spring-context.xsd
+        http://www.springframework.org/schema/mvc
+        http://www.springframework.org/schema/mvc/spring-mvc.xsd">
+
+    <!-- Enable component scanning to automatically detect annotated beans -->
+    <context:component-scan base-package="com.DanieLTheDev54.library"/>
+
+    <!-- Enable Spring MVC annotations (@RequestMapping, etc.) -->
+    <mvc:annotation-driven/>
+
+    <!-- Load database properties from external file -->
+    <context:property-placeholder location="classpath:db/database.properties"/>
+
+    <!-- Thymeleaf Configuration -->
+    <bean id="templateResolver" class="org.thymeleaf.spring5.templateresolver.SpringResourceTemplateResolver">
+        <property name="prefix" value="/WEB-INF/views/"/>
+        <property name="suffix" value=".html"/>
+    </bean>
+
+    <bean id="templateEngine" class="org.thymeleaf.spring5.SpringTemplateEngine">
+        <property name="templateResolver" ref="templateResolver"/>
+        <property name="enableSpringELCompiler" value="true"/>
+    </bean>
+
+    <bean class="org.thymeleaf.spring5.view.ThymeleafViewResolver">
+        <property name="templateEngine" ref="templateEngine"/>
+        <property name="order" value="1"/>
+        <property name="viewNames" value="*"/>
+    </bean>
+
+    <!-- DAO Beans -->
+    <bean id="personDAO" class="com.DanieLTheDev54.library.DAO.PersonDAO">
+        <constructor-arg ref="dataSource"/>
+    </bean>
+
+    <bean id="bookDAO" class="com.DanieLTheDev54.library.DAO.BookDAO">
+        <constructor-arg ref="dataSource"/>
+    </bean>
+
+    <!-- Controller Beans -->
+    <bean id="personController" class="com.DanieLTheDev54.library.controllers.PersonController">
+        <constructor-arg ref="personDAO"/>
+        <constructor-arg ref="bookDAO"/>
+    </bean>
+
+    <bean id="bookController" class="com.DanieLTheDev54.library.controllers.BookController">
+        <constructor-arg ref="bookDAO"/>
+        <constructor-arg ref="personDAO"/>
+    </bean>
+
+    <bean id="homeController" class="com.DanieLTheDev54.library.controllers.HomeController"/>
+
+    <!-- Define DataSource Bean for database connection -->
+    <bean id="dataSource" class="org.springframework.jdbc.datasource.DriverManagerDataSource">
+        <property name="driverClassName" value="${db.driver}"/>
+        <property name="url" value="${db.url}"/>
+        <property name="username" value="${db.username}"/>
+        <property name="password" value="${db.password}"/>
+    </bean>
+
+    <!-- Define UTF-8 Character Encoding Filter -->
+    <bean id="characterEncodingFilter" class="org.springframework.web.filter.CharacterEncodingFilter">
+        <property name="encoding" value="UTF-8"/>
+        <property name="forceEncoding" value="true"/>
+    </bean>
+
+</beans>

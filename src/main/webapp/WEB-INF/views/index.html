@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Library Management System</title>
+</head>
+<body>
+
+<h2>Welcome to the Library Management System</h2>
+
+<!-- Navigation Buttons -->
+<div>
+    <!-- Link to view all people in the library -->
+    <a th:href="@{/person}">
+        <button>View People</button>
+    </a>
+
+    <!-- Link to view all books in the library -->
+    <a th:href="@{/book}">
+        <button>View Books</button>
+    </a>
+</div>
+
+</body>
+</html>
+

@@ -1,0 +1,94 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <!-- Project metadata -->
+  <groupId>daniel-dev-java</groupId>
+  <artifactId>library-management-v1</artifactId>
+  <packaging>war</packaging>
+  <version>1.0-SNAPSHOT</version>
+  <name>library-management Maven Webapp</name>
+  <url>http://maven.apache.org</url>
+
+  <!-- Project properties -->
+  <properties>
+    <spring.version>5.3.30</spring.version>
+    <junit.version>5.9.2</junit.version>
+  </properties>
+
+
+  <dependencies>
+
+    <!-- JUnit for testing -->
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter-api</artifactId>
+      <version>${junit.version}</version>
+      <scope>test</scope>
+    </dependency>
+
+    <!-- JUnit Engine for executing tests -->
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter-engine</artifactId>
+      <version>${junit.version}</version>
+      <scope>test</scope>
+    </dependency>
+
+
+    <!-- Spring MVC for handling web requests -->
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-webmvc</artifactId>
+      <version>${spring.version}</version>
+    </dependency>
+
+    <!-- Spring Core (dependency injection, bean management) -->
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-context</artifactId>
+      <version>${spring.version}</version>
+    </dependency>
+
+    <!-- Thymeleaf for HTML template rendering -->
+    <dependency>
+      <groupId>org.thymeleaf</groupId>
+      <artifactId>thymeleaf-spring5</artifactId>
+      <version>3.0.15.RELEASE</version>
+    </dependency>
+
+    <!-- PostgreSQL JDBC Driver (for connecting to PostgreSQL database) -->
+    <dependency>
+      <groupId>org.postgresql</groupId>
+      <artifactId>postgresql</artifactId>
+      <version>42.3.10</version>
+    </dependency>
+
+    <!-- Required for managing database connections via Spring's DataSource -->
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-jdbc</artifactId>
+      <version>${spring.version}</version>
+    </dependency>
+
+  </dependencies>
+
+  <build>
+    <!-- Sets the final name of the generated WAR file -->
+    <finalName>library-management</finalName>
+
+    <plugins>
+      <!-- Maven Compiler Plugin to specify Java version -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.8.1</version>
+        <configuration>
+          <source>17</source> <!-- Use Java 17 for compiling -->
+          <target>17</target> <!-- Set target compatibility -->
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+
+</project>

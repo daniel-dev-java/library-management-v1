@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add New Book</title>
+</head>
+<body>
+
+<h2>Add New Book</h2>
+
+<form th:action="@{/book}" th:object="${book}" method="post">
+
+    <!-- Book Title -->
+    <label>Title: <input type="text" th:field="*{title}"></label>
+    <br>
+
+    <!-- Author -->
+    <label>Author: <input type="text" th:field="*{author}"></label>
+    <br>
+
+    <!-- Publication Year -->
+    <label>Publication Year: <input type="number" th:field="*{publicationYear}"></label>
+    <br>
+
+    <!-- Language -->
+    <label>Language: <input type="text" th:field="*{language}"></label>
+    <br>
+
+    <button type="submit">Create</button>
+
+</form>
+
+<br>
+
+<!-- Back to List Button -->
+<a th:href="@{/book}">
+    <button>Back to List</button>
+</a>
+
+
+</body>
+</html>
+

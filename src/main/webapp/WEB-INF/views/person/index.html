@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Library Users</title>
+</head>
+<body>
+
+<h2>Library Users</h2>
+
+<!-- Button to create a new person -->
+<a th:href="@{/person/new}">
+    <button>Create New Person</button>
+</a>
+
+<br><br>
+
+<!-- Check if there are users in the list before displaying -->
+<div th:if="${people.isEmpty()}">
+    <p>No users found.</p>
+</div>
+
+<ul th:if="${!people.isEmpty()}">
+    <!-- Loop through the list of people -->
+    <li th:each="person : ${people}">
+        <a th:href="@{/person/{id}(id=${person.id})}">
+            <span th:text="${person.firstName} + ' ' + ${person.surname}"></span>,
+            Age: <span th:text="${person.age}"></span>,
+            Email: <span th:text="${person.email}"></span>
+        </a>
+    </li>
+</ul>
+
+<br>
+
+<!-- Back to Home button -->
+<a th:href="@{/}">
+    <button>Back to Home</button>
+</a>
+
+</body>
+</html>
+

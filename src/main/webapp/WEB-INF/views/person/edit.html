@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Person</title>
+</head>
+<body>
+
+<h2>Edit Person</h2>
+
+<form th:action="@{/person/{id}/update(id=${person.id})}" th:object="${person}" method="post">
+
+    <!-- ID (Visible but Read-Only) -->
+    <label>ID: <input type="text" th:field="*{id}" readonly></label>
+    <br>
+
+    <!-- First Name -->
+    <label>First Name: <input type="text" th:field="*{firstName}"></label>
+    <br>
+
+    <!-- Surname -->
+    <label>Surname: <input type="text" th:field="*{surname}"></label>
+    <br>
+
+    <!-- Age -->
+    <label>Age: <input type="number" th:field="*{age}"></label>
+    <br>
+
+    <!-- Address -->
+    <label>Address: <input type="text" th:field="*{address}"></label>
+    <br>
+
+    <!-- Phone Number -->
+    <label>Phone Number: <input type="text" th:field="*{phoneNumber}"></label>
+    <br>
+
+    <!-- Email -->
+    <label>Email: <input type="text" th:field="*{email}"></label>
+    <br>
+
+    <!-- Social Security Number -->
+    <label>Social Security Number: <input type="text" th:field="*{socialSecurityNumber}"></label>
+    <br>
+
+    <button type="submit">Update</button>
+
+</form>
+
+<br>
+
+<!-- Navigation Buttons -->
+<a th:href="@{/person/{id}(id=${person.id})}">
+    <button>Back to Person Page</button>
+</a>
+
+<!-- Cancel button to go back without saving -->
+<a th:href="@{/person}">
+    <button>Cancel</button>
+</a>
+
+</body>
+</html>
+

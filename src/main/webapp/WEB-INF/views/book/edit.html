@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Book</title>
+</head>
+<body>
+
+<h2>Edit Book</h2>
+
+<form th:action="@{/book/{id}/update(id=${book.id})}" th:object="${book}" method="post">
+
+    <!-- ID (Visible but Read-Only) -->
+    <label>ID: <input type="text" th:field="*{id}" readonly></label>
+    <br>
+
+    <!-- Title -->
+    <label>Title: <input type="text" th:field="*{title}"></label>
+    <br>
+
+    <!-- Author -->
+    <label>Author: <input type="text" th:field="*{author}"></label>
+    <br>
+
+    <!-- Publication Year -->
+    <label>Publication Year: <input type="number" th:field="*{publicationYear}"></label>
+    <br>
+
+    <!-- Language -->
+    <label>Language: <input type="text" th:field="*{language}"></label>
+    <br>
+
+    <button type="submit">Update</button>
+
+</form>
+
+<br>
+
+<!-- Navigation Buttons -->
+<a th:href="@{/book/{id}(id=${book.id})}">
+    <button>Back to Book Page</button>
+</a>
+
+<!-- Cancel button to go back without saving -->
+<a th:href="@{/book}">
+    <button>Cancel</button>
+</a>
+
+</body>
+</html>
+
